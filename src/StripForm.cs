@@ -68,6 +68,18 @@ namespace CompanionStrip
             menu.Items.Add("Settings...", null, (s, e) => BeginInvoke((Action)ShowSettings));
             menu.Items.Add("Reconnect", null, (s, e) => Connect());
             menu.Items.Add("Reset position", null, (s, e) => { PlaceDefault(); SavePosition(); });
+            var startup = new ToolStripMenuItem("Start with Windows") { Checked = config.StartWithWindows };
+            startup.Click += (s, e) =>
+            {
+                // this.config: Settings replaces the object the constructor was given.
+                bool enabled = !startup.Checked;
+                if (!Startup.Apply(enabled)) return;
+                startup.Checked = enabled;
+                this.config.StartWithWindows = enabled;
+                this.config.Save();
+            };
+            menu.Items.Add(startup);
+            Startup.Apply(config.StartWithWindows);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("Exit", null, (s, e) => Close());
             menu.Closed += (s, e) => BeginInvoke((Action)RestoreFocus);

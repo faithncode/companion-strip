@@ -121,7 +121,7 @@ namespace CompanionStrip
                 }
                 else
                 {
-                    Report(false, "Companion does not offer button subscriptions, so labels are unavailable");
+                    Report(false, "No labels: in Companion, turn on Settings > Protocols > Satellite > Enable Button Subscriptions API");
                 }
             }
             else if (command == "SUB-STATE")

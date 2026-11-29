@@ -16,11 +16,15 @@ over the ATEM Software Control title bar and keep working in ATEM.
 
 - Windows 10 or 11 (uses the built-in .NET Framework 4.8).
 - Companion **4.3 or newer** for labels. On older versions presses still work.
+- For labels, turn on **Settings → Protocols → Satellite → Enable Button Subscriptions API**
+  in Companion. The strip reconnects by itself.
 - In Companion, the HTTP API must be enabled. If Companion runs on another PC,
   allow TCP 8000 and 16622 through its firewall.
 
 ## Using it
 
+- It starts with Windows automatically. Untick **Start with Windows** in the menu to stop that.
+  Put the exe in a permanent folder before the first run; if you move it, run it once again.
 - Drag the dotted grip on the left to move it. The position is remembered.
 - Right-click the strip, click `≡`, or use the tray icon for Settings and Exit.
 - Orange grip: no labels (hover for the reason). Red button border: a press failed.

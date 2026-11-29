@@ -16,6 +16,7 @@ namespace CompanionStrip
         public int FirstColumn { get; set; } = 0;
         public int ButtonWidth { get; set; } = 64;
         public int ButtonHeight { get; set; } = 34;
+        public bool StartWithWindows { get; set; } = true;
         public int? X { get; set; }
         public int? Y { get; set; }
 
