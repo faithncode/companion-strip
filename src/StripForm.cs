@@ -47,6 +47,7 @@ namespace CompanionStrip
         private readonly ToolTip tip = new ToolTip();
         private IntPtr focusBeforeMenu;
         private bool settingsOpen;
+        private TopmostKeeper keeper;
         private float scale = 1f;
 
         public StripForm(Config config)
@@ -131,6 +132,7 @@ namespace CompanionStrip
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
+            keeper = new TopmostKeeper(this, () => menu.Visible || settingsOpen);
             Connect();
         }
 
@@ -139,6 +141,7 @@ namespace CompanionStrip
             // Never leave a button held down in Companion.
             Task release = Release();
             if (release != null) release.Wait(1000);
+            if (keeper != null) keeper.Dispose();
             if (satellite != null) satellite.Dispose();
             tray.Visible = false;
             tray.Dispose();
